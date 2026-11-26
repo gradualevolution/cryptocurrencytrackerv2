@@ -21,14 +21,16 @@
   .msg { padding: 0 28px; color: #8b93a7; font-size: 18px; }
 
   .main { flex: 1; display: flex; gap: 12px; min-height: 0; }
-  .sidebar { width: 340px; flex-shrink: 0; overflow-y: auto; border-radius: 12px; }
+  .left { width: 340px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  .sidebar { flex: 0 1 auto; min-height: 0; overflow-y: auto; border-radius: 12px; border: 1px solid #222733; }
   .charts { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(220px, 1fr); gap: 12px; min-width: 0; }
   .card { border: 1px solid #222733; border-radius: 12px; overflow: hidden; min-height: 220px; min-width: 0; width: 100%; box-sizing: border-box; }
   .tradingview-widget-container, .tradingview-widget-container__widget { height: 100%; width: 100%; }
   @media (max-width: 900px) {
     body { height: auto; }
     .main { flex-direction: column; }
-    .sidebar { width: 100%; max-height: 420px; }
+    .left { width: 100%; }
+    .sidebar { max-height: 420px; }
     .card { height: 360px; }
   }
 </style>
@@ -39,10 +41,12 @@
 <div class="ticker"><div class="track" id="track"><span class="msg">Loading prices…</span></div></div>
 
 <div class="main">
-  <!-- Left: list of top coins -->
-  <div class="sidebar">
-    <script src="https://widgets.coingecko.com/gecko-coin-list-widget.js"></script>
-    <gecko-coin-list-widget locale="en" dark-mode="true" outlined="true" initial-currency="usd"></gecko-coin-list-widget>
+  <div class="left">
+    <!-- Left: list of top coins -->
+    <div class="sidebar">
+      <script src="https://widgets.coingecko.com/gecko-coin-list-widget.js"></script>
+      <gecko-coin-list-widget locale="en" dark-mode="true" outlined="false" initial-currency="usd"></gecko-coin-list-widget>
+    </div>
   </div>
 
   <!-- Right: LINK, QNT and RUNE charts (hover for exact price) -->
