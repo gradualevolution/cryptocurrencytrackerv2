@@ -37,7 +37,7 @@
 </head>
 <body>
 
-<!-- Top ticker: LINK, QNT and RUNE first, then top coins -->
+<!-- Top ticker: LINK, QNT, PIEVERSE and RUNE first, then top coins -->
 <div class="ticker"><div class="track" id="track"><span class="msg">Loading prices…</span></div></div>
 
 <div class="main">
@@ -49,7 +49,7 @@
     </div>
   </div>
 
-  <!-- Right: LINK, QNT and RUNE charts (hover for exact price) -->
+  <!-- Right: LINK, QNT, PIEVERSE and RUNE charts (hover for exact price) -->
   <div class="charts">
     <div class="card">
       <div class="tradingview-widget-container">
@@ -83,6 +83,22 @@
     </div>
     <div class="card">
       <div class="tradingview-widget-container">
+        <!-- Pieverse trades on Binance Futures only (no spot pair), so this uses the perp symbol -->
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>
+        {
+          "symbols": [["Pieverse", "BINANCE:PIEVERSEUSDT.P|1D"]],
+          "chartOnly": false, "width": "100%", "height": "100%", "locale": "en",
+          "colorTheme": "dark", "autosize": true, "showVolume": false,
+          "showMA": false, "hideDateRanges": false, "scalePosition": "right",
+          "scaleMode": "Normal", "fontSize": "10", "noTimeScale": false,
+          "valuesTracking": "1", "chartType": "area", "isTransparent": true
+        }
+        </script>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tradingview-widget-container">
         <div class="tradingview-widget-container__widget"></div>
         <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>
         {
@@ -103,8 +119,8 @@
   // ---- SETTINGS ----
   // Ticker speed in pixels per second. Lower = slower. (20 is slow, 10 is very slow, 50 is fast)
   const TICKER_PX_PER_SEC = 20;
-  // Coins in the ticker (CoinGecko ids). LINK, QNT and RUNE come first.
-  const IDS = ["chainlink","quant-network","thorchain","bitcoin","ethereum","tether","binancecoin","solana","ripple","usd-coin","dogecoin","cardano","tron","avalanche-2","shiba-inu","polkadot","the-open-network","litecoin","bitcoin-cash","near","uniswap"];
+  // Coins in the ticker (CoinGecko ids). LINK, QNT, PIEVERSE and RUNE come first.
+  const IDS = ["chainlink","quant-network","pieverse","thorchain","bitcoin","ethereum","tether","binancecoin","solana","ripple","usd-coin","dogecoin","cardano","tron","avalanche-2","shiba-inu","polkadot","the-open-network","litecoin","bitcoin-cash","near","uniswap"];
   // ------------------
 
   const track = document.getElementById('track');
@@ -155,7 +171,8 @@
     polkadot: 'dot-polkadot', 'the-open-network': 'ton-tontoken', litecoin: 'ltc-litecoin',
     'bitcoin-cash': 'bch-bitcoin-cash', near: 'near-near-protocol', uniswap: 'uni-uniswap',
     chainlink: 'link-chainlink', 'quant-network': 'qnt-quant', thorchain: 'rune-thorchain',
-    cosmos: 'atom-cosmos', layerzero: 'zro-layerzero', morpho: 'morpho-morpho'
+    cosmos: 'atom-cosmos', layerzero: 'zro-layerzero', morpho: 'morpho-morpho',
+    pieverse: 'pieverse-pieverse'
   };
 
   async function getPrices(source) {
